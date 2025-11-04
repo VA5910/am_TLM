@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The application of advanced mathematics</title>
+  <link rel="icon" type="image/ico" href="logotcc.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6" defer></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+
+  <style>
+    :root{
+      --blue-900:#0b4a7b;
+      --blue-700:#1e73b7;
+      --blue-500:#2f9be0;
+      --bg:#f7fbff;
+      --card:#e6f2fb;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.9);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#fff);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      font-size:15px;
+    }
+
+    /* Header */
+    .header{
+      max-width:1100px;
+      margin:20px auto;
+      padding:14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:54px;
+      height:54px;
+      border-radius:12px;
+      background:transparent;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:800;
+      box-shadow:0 6px 18px rgba(46,93,152,0.12);
+      font-size:20px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:16px;
+      color:var(--blue-900);
+    }
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px}
+    nav a:hover{text-decoration:underline}
+    .btn-contact{
+      background:linear-gradient(90deg,var(--blue-500),var(--blue-700));
+      color:white;
+      border:none;
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow:0 6px 16px rgba(47,155,224,0.18);
+      cursor:pointer;
+    }
+
+    .top-bar {
+      height: 15px;
+      background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+      width: 100%;
+    }
+
+    /* Main hero */
+    .container{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+    .hero{text-align:center;margin-top:6px}
+    .hero h2{
+      color:var(--blue-700);
+      margin:8px 0 6px;
+      font-size:24px;
+      font-weight:800;
+    }
+    .hero h3{
+      margin:6px 0 0;
+      font-size:16px;
+      font-weight:600;
+      color:var(--blue-900);
+    }
+    .hero p{max-width:760px;margin:10px auto 0;color:var(--muted);font-size:14px}
+
+    /* Cards */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+    .card{
+      background:linear-gradient(180deg,var(--card),#fff);
+      border-radius:14px;
+      padding:18px;
+      min-height:220px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 6px 20px rgba(16,24,40,0.04);
+      border:1px solid rgba(30,115,183,0.06);
+      text-align:center;
+    }
+    .card .top{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+    }
+
+    .icon {
+      width:72px;
+      height:72px;
+      margin:0 auto;
+      border-radius:12px;
+      background:rgba(30,115,183,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--blue-700);
+      flex-shrink:0;
+    }
+
+    .icon-img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:10px;
+      display:block;
+    }
+
+    .card h3{margin:0;font-size:15px;color:var(--blue-900);letter-spacing:0.6px}
+    .card p{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+
+    .card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+    .read-btn{
+      background:var(--glass);
+      border:1px solid rgba(30,115,183,0.08);
+      padding:8px 12px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;
+    }
+    .hint{font-size:12px;color:var(--muted)}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+    .modal{background:white;border-radius:12px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 18px 60px rgba(2,6,23,0.4)}
+    .modal header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .modal h4{margin:0;color:var(--blue-900)}
+    .close-btn{background:transparent;border:none;font-size:18px;cursor:pointer;color:var(--muted)}
+
+    /* example-toggle styles used inside agriculture modal content */
+    .example-toggle{background:#fff;border:1px solid rgba(15,23,42,0.06);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .example-content{overflow:hidden;max-height:0;opacity:0;transition:max-height .36s ease,opacity .25s ease;margin-top:8px}
+    .example-content.open{max-height:1200px;opacity:1}
+    .example-block{background:#eef6ff;padding:12px;border-radius:8px;margin-top:10px}
+    .lead-block{background:#f9fafb;border-left:4px solid #2b6cb0;padding:10px 14px;border-radius:6px;margin-top:8px}
+    .insight{font-style:italic;color:#374151;margin-top:8px}
+
+    /* Modal typography and spacing adjustments for mobile */
+    .modal { font-size:16px; line-height:1.55; }
+    .modal h1 { font-size:20px; margin-bottom:8px; }
+    .modal h2 { font-size:17px; margin:8px 0; }
+    .modal p, .modal li { font-size:15px; color:#28303a; }
+    .modal .example-block { font-size:15px; }
+    .modal .example-block p { margin:8px 0; }
+
+    /* small screens */
+    @media (max-width:820px){
+      .grid{grid-template-columns:1fr; padding-bottom:20px}
+      .header{padding:12px 16px}
+      .brand h1{font-size:14px}
+      .hero h2{font-size:20px}
+    }
+    @media (max-width:520px){
+      .modal{padding:16px; max-width:95%; margin:12px; font-size:15px;}
+      .modal h1{font-size:18px}
+      .modal h2{font-size:16px}
+      .example-toggle{width:100%;text-align:center;padding:10px 12px}
+      .example-block{padding:10px}
+      .modal .example-block canvas{width:100%!important;height:auto!important}
+    }
+
+    /* utility */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* show modal */
+    .modal-backdrop.show{display:flex}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="brand">
+      <div class="logo" aria-hidden>
+        <img src="logotcc.png" width="54" height="54" alt="Logo" class="logo-img" style="border-radius:12px;">
+      </div>
+      <div>
+        <h1>Applied Advanced Mathematics</h1>
+        <p>The Key to Unlocking the New Era</p>
+      </div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <a href="#intro">Introduction</a>
+      <a href="#cards">Agriculture</a>
+      <a href="#cards">Healthcare</a>
+      <a href="#cards">Economics</a>
+      <a href="#cards">Industry</a>
+      <button class="btn-contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+    </nav>
+  </header>
+
+  <div class="top-bar"></div>
+
+  <main class="container" id="top">
+    <section class="hero" id="intro">
+      <h2>Applied Advanced Mathematics</h2>
+      <h3>The Key to Unlocking the New Era</h3>
+      <p style="color:#3e7add;">SO, how is advanced mathematics applied in agriculture, healthcare, economics, and biology to improve understanding, efficiency, and innovation in these fields?</p>
+    </section>
+
+    <section class="grid" id="cards" aria-label="Applications">
+      <!-- Card 1: Agriculture -->
+      <article class="card" data-id="agriculture" data-title="Agriculture"
+               data-content="Mathematical models make agriculture more efficient and sustainable by optimizing pesticide use, analyzing the effects of water temperature on physiological development, determining optimal fertilizer levels, and predicting plant disease spread.">
+        <div class="top">
+          <h3>AGRICULTURE</h3>
+          <div class="icon" aria-hidden>
+            <img src="logo_Agriculture_1.png" width="72" height="72" alt="Agriculture icon" class="icon-img">
+          </div>
+          <p>Mathematical models make agriculture more efficient and sustainable by optimizing pesticide use, analyzing the effects of water temperature on physiological development, determining optimal fertilizer levels, and predicting plant disease spread.</p>
+        </div>
+
+        <div class="foot">
+          <button class="read-btn">Read more</button>
+        </div>
+      </article>
+
+      <!-- Card 2: Healthcare -->
+      <article class="card" data-id="healthcare" data-title="Healthcare"
+               data-content="Mathematics supports medical imaging, disease modeling, and clinical-data analysis to improve diagnosis, personalize treatments, and manage healthcare resources efficiently.">
+        <div class="top">
+          <h3>HEALTHCARE</h3>
+          <div class="icon" aria-hidden>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>Mathematics supports medical imaging, disease modeling, and clinical-data analysis to improve diagnosis, personalize treatments, and manage healthcare resources efficiently.</p>
+        </div>
+
+        <div class="foot">
+          <button class="read-btn" >Read more</button>
+        </div>
+      </article>
+
+      <!-- Card 3: Economics -->
+      <article class="card" data-id="economics" data-title="Economics"
+               data-content="Statistical and optimization tools forecast markets, measure risk, and guide policy decisions—helping governments and firms make informed choices.">
+        <div class="top">
+          <h3>ECONOMICS</h3>
+          <div class="icon" aria-hidden>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path d="M3 17l6-6 4 4 8-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>Students who want an in-depth study of economics requires a deep understanding of mathematics, including calculus. Calculus provides the language of economics and the means by which economists solve problems. Calculus is especially significant in illustrating what a leading economist calls a key principle of economics.</p>
+        </div>
+
+        <div class="foot">
+          <button class="read-btn" >Read more</button>
+        </div>
+      </article>
+
+      <!-- Card 4: Industry -->
+      <article class="card" data-id="industry" data-title="Industry"
+               data-content="Advanced math explains population dynamics, genetic variation, and biochemical reaction systems—supporting biological research and drug development.">
+        <div class="top">
+          <h3>INDUSTRY</h3>
+          <div class="icon" aria-hidden>
+            <img src="logo_Industry_1.png" width="72" height="72" alt="Industry icon" class="icon-img">
+          </div>
+          <p>Advanced math explains population dynamics, genetic variation, and biochemical reaction systems—supporting biological research and drug development.</p>
+        </div>
+
+        <div class="foot">
+          <button class="read-btn" >Read more</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tracking table -->
+    <section id="tracking" style="max-width:1100px;margin:28px auto 0;padding:0 20px;">
+      <h2 style="font-size:26px;margin:6px 0 12px;color:#1e3a8a;font-weight:800;">TRACKING TABLE</h2>
+
+      <div style="overflow:auto;border-radius:12px;border:1px solid rgba(59,130,246,0.2);background:#ffffff;box-shadow:0 6px 18px rgba(59,130,246,0.1);">
+        <table class="tracking-table" style="width:100%;border-collapse:collapse;min-width:760px;">
+          <thead>
+            <tr style="background:linear-gradient(to right,#93c5fd,#60a5fa);color:#fff;">
+              <th style="text-align:left;padding:14px 12px;font-weight:700;">Task</th>
+              <th style="text-align:left;padding:14px 12px;font-weight:700;">Executor</th>
+              <th style="text-align:left;padding:14px 12px;font-weight:700;">Completion status</th>
+              <th style="text-align:left;padding:14px 12px;font-weight:700;">Contribution percentage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Contents about Agriculture</td>
+              <td style="padding:10px 12px;color:#1f2937;">Nguyễn Trần Ngọc Anh</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+            <tr style="background:#f9fafb;border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Edit web</td>
+              <td style="padding:10px 12px;color:#1f2937;">Nguyễn Trần Ngọc Anh</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+            <tr style="border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Contents about Healthcare</td>
+              <td style="padding:10px 12px;color:#1f2937;">Lý Nguyễn Ngọc Châu</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+            <tr style="background:#f9fafb;border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Demo homepage</td>
+              <td style="padding:10px 12px;color:#1f2937;">Lý Nguyễn Ngọc Châu</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+            <tr style="border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Contents about Industry</td>
+              <td style="padding:10px 12px;color:#1f2937;">Đỗ Thái Hà</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+            <tr style="background:#f9fafb;border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Create logo homepage</td>
+              <td style="padding:10px 12px;color:#1f2937;">Đỗ Thái Hà</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+            <tr style="border-bottom:1px solid #dbeafe;">
+              <td style="padding:10px 12px;color:#1f2937;">Contents about Economics</td>
+              <td style="padding:10px 12px;color:#1f2937;">Nguyễn Huỳnh Hồng Hân</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+              <td style="padding:10px 12px;color:#6b7280;">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr style="margin:20px 0;">
+
+    <footer id="contact" style="text-align:center">
+      <p>© <span id="year"></span> Applied Advanced Mathematics • The luxury mathematics </p>
+      <p style="margin-top:6px; ">Designed by Ngọc Anh</p>
+      <h3 style="text-align:center; margin-bottom:12px;">Contact Us</h3>
+      <form action="https://formspree.io/f/movpokln" method="POST" style="display:flex; flex-direction:column; gap:10px; max-width:400px; margin:auto;">
+        <input type="text" name="name" placeholder="Your Name" required style="padding:8px; border:none; border-radius:6px;">
+        <input type="email" name="email" placeholder="Your Email" required style="padding:8px; border:none; border-radius:6px;">
+        <textarea name="message" rows="4" placeholder="Your Message" required style="padding:8px; border:none; border-radius:6px;"></textarea>
+        <input type="hidden" name="_next" value="thankyou_am.html">
+        <button type="submit" style="background:#60a5fa; color:white; border:none; border-radius:6px; padding:8px; cursor:pointer;">
+          Send Message
+        </button>
+      </form>
+      <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector('form[action="https://formspree.io/f/movpokln"]');
+        if (!form) return;
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault(); // Ngăn tải lại trang mặc định
+          const formData = new FormData(form);
+
+          try {
+            const response = await fetch(form.action, {
+              method: form.method,
+              body: formData,
+              headers: { Accept: "application/json" },
+            });
+
+            if (response.ok) {
+              // ✅ Gửi thành công → chuyển đến trang cảm ơn
+              window.location.href = form.querySelector('input[name="_next"]').value;
+            } else {
+              alert("❌ Failed to send message. Please try again later.");
+            }
+          } catch (err) {
+            alert("⚠️ Network error. Please check your connection.");
+          }
+        });
+      });
+      </script>
+    </footer>
+  </main>
+
+  <!-- Single Modal Backdrop (centralized) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" aria-labelledby="modalTitle">
+      <header>
+        <div>
+          <h4 id="modalTitle">Title</h4>
+        </div>
+        <button class="close-btn" aria-label="Close" onclick="closeModal()">✕</button>
+      </header>
+
+      <div id="modalContent" style="margin-top:14px;color:#0f172a"></div>
+
+      <div style="margin-top:18px;text-align:right">
+        <button onclick="closeModal()" style="padding:8px 12px;border-radius:8px;border:1px solid #e6eefc;background:#fff;margin-right:8px;cursor:pointer">Close</button>
+        <a href="#contact" onclick="closeModal()" style="padding:9px 14px;border-radius:8px;background:linear-gradient(90deg,var(--blue-500),var(--blue-700));color:#fff;text-decoration:none;font-weight:600">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fill year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    window.agricultureModalHTML = `
+      <div style="padding:8px 0 0">
+        <h1 style="font-size:22px;margin:0 0 12px;color:#0b2545">Application of Mathematics in Agriculture</h1>
+
+        <nav style="margin-bottom:16px;padding:12px;background:#f1f5f9;border-radius:10px">
+          <strong>Contents:</strong>
+          <ul style="margin:8px 0 0;padding-left:18px">
+            <li><a href="#drones" style="color:#2b6cb0;text-decoration:none">Optimizing drone flight paths for pesticide spraying</a></li>
+            <li><a href="#rice-temp" style="color:#2b6cb0;text-decoration:none">Water temperature effects on rice plant growth</a></li>
+            <li><a href="#fertilizer-lrp" style="color:#2b6cb0;text-decoration:none">Optimal fertilizer determination (LRP model)</a></li>
+            <li><a href="#disease-sirx" style="color:#2b6cb0;text-decoration:none">Modeling plant diseases (SIRX)</a></li>
+          </ul>
+        </nav>
+
+        <section id="drones">
+          <h2 style="font-size:18px;margin:6px 0 8px;">1. Optimizing Drone Flight Paths for Pesticide Spraying</h2>
+          <div class="lead-block"><p style="margin:0"><strong>Concept:</strong> Use mathematics to find energy-efficient flight paths that balance speed, mass and spray coverage.</p></div>    
+
+          <button class="example-toggle" data-target="ex1" aria-expanded="false" style="margin-top:10px;">Show practical example</button>
+
+          <div id="ex1" class="example-content" aria-hidden="true">
+            <div class="example-block">
+              <div style="margin-top:10px;">
+                <p style="margin:0 0 8px;">
+                  <strong>Coverage, speed and distance:</strong><br>
+                  Coverage capabilities are usually listed in drone manufacturer's specifications. The velocity can be obtained from physical formulas.
+                </p>
+                <p style="margin:0 0 8px;">
+                  Suppose we have data \\( w_0, w_1, \\dots, w_n \\) (kg) representing the drone weight when carrying pesticide; \\( w_0 \\) denotes the drone weight when carrying no pesticide.
+                </p>
+              </div>
+              <p style="margin:0 0 8px;"><strong>Assumptions and formulas (practical example):</strong></p>
+
+              <p style="text-align:center;margin:8px 0;">\\( E_0 = \\dfrac{1}{2} m_0 v_0^2 \\) <span style="color:#6b7280;font-size:13px">(equation 5)</span></p>
+
+              <p style="margin:8px 0;">
+                By conservation of energy, when mass decreases the velocity increases accordingly. Therefore:
+              </p>
+              <p style="text-align:center;margin:8px 0;">\\( E = E_0 = \\dfrac{1}{2} m v^2 \\Rightarrow v = \\sqrt{\\dfrac{2E_0}{m}} \\)</p>
+
+              <p style="margin:8px 0;">
+                Because the mass decreases over time due to spraying, we model:
+              </p>
+              <p style="text-align:center;margin:8px 0;">\\( m(t) = m_1 - \\alpha t \\Rightarrow v(t) = \\sqrt{\\dfrac{2E_0}{m_1 - \\alpha t}} \\) <span style="color:#6b7280;font-size:13px">(equation 6)</span></p>
+
+              <p style="margin:8px 0;">
+                Here \\( \\alpha = \\dfrac{m_1 - m_0}{t_1} \\) is the spray rate (mass per unit time). Over the interval \\(0\\) to \\(t\\) (the time required to spray all pesticide), the distance traveled is:
+              </p>
+              <p style="text-align:center;margin:8px 0;">
+                \\[
+                  L = \\int_0^t v(t')\\,dt' = \\int_0^t \\sqrt{\\dfrac{2E_0}{m_1 - \\alpha t'}}\\,dt'
+                \\]
+              </p>
+              <p style="text-align:center;margin:8px 0;">
+                The integral can be evaluated to give a closed-form expression, for example:
+              </p>
+              <p style="text-align:center;margin:8px 0;">
+                \\[
+                  L = \\dfrac{-2\\sqrt{2E_0 m_1} - 2E_0 \\alpha t + 2\\sqrt{2E_0 m(t)}}{\\alpha}
+                \\] <span style="color:#6b7280;font-size:13px">(equation 7)</span>
+              </p>
+
+              <p style="margin-top:10px;color:#374151;font-style:italic;">
+                Short remark (≈30 words): This nonlinear model links mass loss, energy and velocity — optimizing payload, spray rate, and routing increases coverage while reducing battery consumption.
+              </p>
+            </div>
+          </div>
+
+          <p class="insight"><a href="https://drive.google.com/file/d/1DMivm5V3jT335_Z9n2TPnIS-1HYhNlkL/view?usp=sharing">Source:Round 1 entry of team AD2 for the VM2C competition</a></p>
+        </section>
+
+        <section id="rice-temp" style="margin-top:14px">
+          <h2 style="font-size:18px;margin:6px 0 8px;">2. Water Temperature and Rice Growth</h2>
+          <div class="lead-block"><p style="margin:0"><strong>Concept:</strong> The thermal accumulation model helps investigate the impact of water temperature on the physiological development of rice in California. The findings demonstrate that rice plants grow faster in fields with warmer water compared to those with colder water.</p></div>
+          <button class="example-toggle" data-target="ex2">Show practical example</button>
+
+          <div id="ex2" class="example-content" aria-hidden="true">
+            <div class="example-block">
+            <img src="card1_rice-temp.jpg" alt="" width="551" height="991">  
+          </div>
+          </div>
+
+          <p class="insight"><a href="https://linquist.ucdavis.edu/sites/g/files/dgvnsk6581/files/inline-files/2018%20Sharifi%20-%20water%20and%20air%20temps.pdf?utm_source=chatgpt.com" target="_blank">Source:Water and air temperature impacts on rice (Oryza sativa) phenology</a></p>
+        </section>
+
+        <section id="fertilizer-lrp" style="margin-top:14px">
+          <h2 style="font-size:18px;margin:6px 0 8px;">3. LRP Model for Fertilizer Optimization</h2>
+          <div class="lead-block"><p style="margin:0"><strong>Concept:</strong> LRP (Linear Response Plateau) predicts yield response to fertilizer.</p></div>
+          <button class="example-toggle" data-target="ex3">Show practical example</button>
+          <div id="ex3" class="example-content" aria-hidden="true" style="background:#f3f7fb;padding:10px;border-radius:8px;"> 
+            <p>
+              The applied mathematical model (<strong>LRP</strong>) helps determine the optimal amount of fertilizer for crops, 
+              based on the linear relationship between yield and fertilizer amount up to the saturation point, 
+              combined with economic analysis to maximize profit.
+            </p>
+
+            <h4>3.1 Theoretical Basis</h4>
+            <p>
+              The LRP function is based on von Liebig’s Law of the Minimum, which states that plant growth is determined by the scarcest (limiting) nutrient.
+            </p>
+            <p>
+              When this limiting factor is sufficiently supplied, yield increases linearly up to a saturation (plateau) level, after which it no longer increases even if more fertilizer is applied.
+            </p>
+
+            <h4>3.2 Model Formula</h4>
+            <p>
+              The model represents the relationship between yield (<em>Y</em>) and fertilizer level (<em>N</em>) with the following equation:
+            </p>
+
+            <div class="formula" style="text-align:center; margin: 10px 0; font-family: 'Courier New', monospace;">
+              <span>y<sub>i</sub> = min(β<sub>0</sub> + β<sub>1</sub>N<sub>i</sub>, μ) + ε<sub>i</sub></span>
+            </div>
+
+            <p><strong>Where:</strong></p>
+            <ul style="margin-left: 20px;">
+              <li>β₀: initial yield (when no fertilizer is applied)</li>
+              <li>β₁: rate of yield increase with additional fertilizer</li>
+              <li>μ: maximum (saturated) yield level</li>
+              <li>εᵢ: random error term</li>
+            </ul>
+
+            <p>
+              This model helps determine the optimal fertilizer level (<em>N*</em>), that is, the amount of fertilizer required 
+              to achieve the highest effective yield while remaining cost-efficient.
+            </p>
+
+            <h4>Decision Rule</h4>
+           <div style="text-align:center; margin:20px 0; font-size:18px;">
+              <p>
+                \\[
+                N =
+                \\begin{cases}
+                N^* & \\text{if } \\text{MVP} \\geq \\text{MFC} \\\\
+                0 & \\text{otherwise}
+                \\end{cases}
+                \\]
+              </p>
+           
+            $$
+            N^* \\;=\\; \\dfrac{\\mu - \\beta_0}{\\beta_1}
+            $$
+          </div>
+          <p>
+          → In other words, fertilizer should be applied only up to the point where the marginal value product (MVP) equals the marginal factor cost (MFC).
+          </p>
+          </div>
+          <p class="insight"><a href="https://acsess.onlinelibrary.wiley.com/doi/10.1002/agj2.20863" target="_blank">Source: Crop yield response functions in nutrient application: A review</a></p>
+        </section>
+
+        <section id="disease-sirx" style="margin-top:14px">
+          <h2 style="font-size:18px;margin:6px 0 8px;">4. SIRX Model for Plant Pathogens</h2>
+          <div class="lead-block"><p style="margin:0"><strong>Concept:</strong> Models infection among hosts and soil inoculum.</p></div>
+          <button class="example-toggle" data-target="ex4">Show equations</button>
+          <div id="ex4" class="example-content">
+            <div class="example-block">
+              <p>
+              In the paper “Invasion, persistence and control in epidemic models for plant pathogens: the effect of host demography”, a model was developed and normalized to describe the spread of plant diseases with infection sources from both soil and host plants. The study identified the key factors influencing epidemic outbreaks (R₀, βₚ, βₛ, a, c, h, m, κ) and evaluated the effectiveness of control measures or changes in cultivation practices (such as reducing host density, improving soil sanitation, or selecting disease-resistant varieties).
+              </p>
+              <p>
+              The SIRX model is described by the following system of ordinary differential equations (ODEs):
+              </p>
+
+              <p>
+                \\[
+                \\begin{cases}
+                \\dfrac{dS}{dt}=g(S)-(\\beta_pX+\\beta_sI)S-hS,\\\\[6pt]
+                \\dfrac{dI}{dt}=(\\beta_pX+\\beta_sI)S-mI-hI,\\\\[6pt]
+                \\dfrac{dR}{dt}=mI-hR,\\\\[6pt]
+                \\dfrac{dX}{dt}=aI-cX.
+                \\end{cases}
+                \\]
+              </p>
+            </div>
+        <div style="max-height: 80vh; overflow-y: auto; overflow-x: auto; padding-right: 6px;">
+          <button id="toggleTableBtn" 
+                  style="background-color:#007BFF;color:white;border:none;padding:8px 14px;border-radius:6px;
+                         cursor:pointer;font-size:14px;">
+            ▶ Explanation of the symbols
+          </button>
+
+          <div id="summaryTable" style="display:none; margin-top:20px;">
+            <h3>Summary of the state variables and parameters</h3>
+
+            <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Meaning</th>
+                  <th>Dimensionless Analogue</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><em>S</em></td><td>Density of susceptible hosts</td><td>\\(\\hat{S} = \\frac{S}{\\kappa}\\)</td></tr>
+                <tr><td><em>I</em></td><td>Density of infected hosts</td><td>\\(\\hat{I} = \\frac{I}{\\kappa}\\)</td></tr>
+                <tr><td><em>R</em></td><td>Density of removed hosts</td><td>\\(\\hat{R} = \\frac{bR}{m\\kappa}\\)</td></tr>
+                <tr><td><em>X</em></td><td>Density of soil-borne inoculum</td><td>\\(\\hat{X} = \\frac{bx}{a\\kappa}\\)</td></tr>
+                <tr><td><em>t</em></td><td>Time</td><td>\\(\\hat{t} = bt\\)</td></tr>
+                <tr><td><em>g(S)</em></td><td>Production of susceptible hosts</td><td>\\(n.a.\\)</td></tr>
+                <tr><td><em>h</em></td><td>Rate of removal (all causes) of infected hosts</td><td>\\(\\hat{h} = \\frac{h}{b}\\)</td></tr>
+                <tr><td><em>f(S)</em></td><td>Overall dynamics of susceptible hosts in the absence of infection, where \\(f(S) = g(S) - hS\\)</td><td>see below</td></tr>
+                <tr><td><strong>Model M</strong></td><td>\\(f(S) = b\\kappa - S\\)</td><td>\\(\\hat{f}(\\hat{S}) = 1 - \\hat{S}\\)</td></tr>
+                <tr><td><strong>Model L</strong></td><td>\\(f(S) = b\\kappa(1 - \\frac{S}{\\kappa})\\)</td><td>\\(\\hat{f}(\\hat{S}) = \\hat{S}(1 - \\hat{S})\\)</td></tr>
+                <tr><td><em>b</em></td><td>Birth rate</td><td>\\(\\ 1\\)</td></tr>
+                <tr><td><em>\\(\\kappa\\)</em></td><td>Carrying capacity</td><td>\\(1\\)</td></tr>
+                <tr><td><em>\\(\\beta_p\\)</em></td><td>Rate of primary infection</td><td>\\(\\hat{\\beta}_p = \\frac{\\beta_pak}{b^2}\\)</td></tr>
+                <tr><td><em>\\(\\beta_s\\)</em></td><td>Rate of secondary infection</td><td>\\(\\hat{\\beta}_s = \\frac{\\beta_sak}{b}\\)</td></tr>
+                <tr><td><em>\\(m\\)</em></td><td>Rate of disease-induced mortality for infected hosts</td><td>\\(1\\)</td></tr>
+                <tr><td><em>\\(a\\)</em></td><td>Rate of production of inoculum by infected hosts</td><td>\\(1\\)</td></tr>
+                <tr><td><em>c</em></td><td>Rate of decay of inoculum</td><td>\\(\\hat{c} = \\frac{c}{b}\\)</td></tr>
+                <tr>
+                  <td><em>\\(\\mu\\)</em></td>
+                  <td>Total rate at which individuals leave class I, with \\(\\mu = m + h\\)</td>
+                  <td>\\(\\hat{\\mu} = \\frac{\\mu}{b}\\)</td>
+                </tr>
+
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+          </div>
+          <p class="insight"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2842794/" target="_blank">Source:Invasion, persistence and control in epidemic models for plant pathogens: the effect of host demography</a></p>
+        </section>
+      </div>
+    `;
+
+   window.healthcareModalHTML = `
+      
+      <div style="padding:8px 0 0;">
+        <h1 style="font-size:22px;margin:0 0 12px;color:#0b2545">Applications of Calculus in Healthcare</h1>
+
+        <nav style="margin-bottom:12px;padding:10px;background:#f1f5f9;border-radius:10px;">
+          <strong>Contents:</strong>
+          <ul style="margin:8px 0 0;padding-left:18px;">
+            <li><a href="#rad-therapy" style="color:#2b6cb0;text-decoration:none">1. Optimization of Radiation Therapy</a></li>
+            <li><a href="#tumor-modeling" style="color:#2b6cb0;text-decoration:none">2. Modeling Tumor Growth</a></li>
+            <li><a href="#pkpd" style="color:#2b6cb0;text-decoration:none">3. PK/PD Research</a></li>
+            <li><a href="#medical-imaging" style="color:#2b6cb0;text-decoration:none">4. Medical Image Analysis</a></li>
+          </ul>
+        </nav>
+
+        <section id="rad-therapy">
+          <h2 style="font-size:18px;margin:6px 0 8px;color:#0b2545;">1. Optimization of Radiation Therapy in Cancer Treatment</h2>
+          <p> Calculus is widely used in radiation therapy planning to determine optimal dose and dose distribution to eliminate cancer cells while minimizing damage to healthy tissues.</p>
+          <button class="example-toggle_2" data-target="card2_ex1" aria-expanded="false" style="margin-top:10px;">Show practical example
+          </button>
+
+          <div id="card2_ex1" class="example-content_2" aria-hidden="true">
+            <p><strong>Real life example:</strong></p>
+            <p style="margin-left:18px;">
+              Ho Chi Minh City Oncology Hospital uses Eclipse v13.6 software with these algorithms, optimizing targeted radiation and reducing the number of head and neck radiation sessions from 30–35 to 5–6. For left breast cancer, the DIBH (deep inspiration breath-hold for 10–20 seconds) technique is combined to separate the heart and lungs from the radiation field, reducing radiation impact. (Source: HCMC Department of Health Portal, 14/11/2019).
+            </p>
+            <img src="card2_1.webp" width="" height="" alt=""  style="border-radius:12px;">
+
+
+            <p><strong>The formula of the problem is applied:</strong></p>
+            <p>In radiation therapy planning, one of the crucial problems is solving the inverse problem to find the optimal dose distribution. This often involves minimizing an objective function f(D) dependent on the dose distribution D, with constraints on the maximum dose for healthy tissues and the minimum dose for the tumor. The objective function can be expressed as:</p>
+            
+            <div style="background:#f3f7fb;padding:10px;border-radius:8px;">
+              <p>Minimize \\( f(D) = 
+              \\sum_{i \\in \\text{tumor}} w_i (D_i - D_{\\text{target}})^2 +
+              \\sum_{j \\in \\text{OAR}} v_j (D_j - D_{\\text{tolerance}})^2 \\)</p>
+
+              <p><strong>Where:</strong></p>
+              <ul style="margin-left: 20px;">
+                <li>\\( D_i \\): dose at point <em>i</em> in the tumor.</li>
+                <li>\\( D_j \\): dose at point <em>j</em> in the Organ at Risk (OAR).</li>
+                <li>\\( D_{\\text{target}} \\): target dose for the tumor.</li>
+                <li>\\( D_{\\text{tolerance}} \\): tolerance dose limit for the OAR.</li>
+                <li>\\( w_i \\) and \\( v_j \\): weights to prioritize different regions.</li>
+                <li>Analytical algorithms such as gradient-based optimization methods 
+                    (gradient descent, Newton’s method) are used to find \\( D \\) that satisfies these conditions.</li>
+              </ul>
+            </div>
+
+            <p><strong>Evaluation:</strong> The application of calculus in radiation therapy has brought about remarkable advancements, enabling personalized treatment plans for each patient, increasing tumor eradication effectiveness, and minimizing side effects. This is a clear testament to the indispensable role of advanced mathematics in modern medicine, especially with the support of AI, making the process faster and more accurate.</p>
+          </div>
+        </section>
+
+        <section id="tumor-modeling" style="margin-top:12px;">
+          <h2 style="font-size:18px;color:#0b2545;">2. Modeling Tumor Growth and Disease Dynamics</h2>
+          <p><strong>Application Summary:</strong> Calculus uses differential equation models (such as Gompertz for tumor growth and SIR for disease spread) to understand disease dynamics, predict progression, and evaluate/optimize treatment.</p>
+
+          <p><strong>Examples & formulas: </strong>Gompertz model: tumor growth rate slows down due to resource limitations; supports drug design and dose optimization (referenced VietnamNet 29/07/2025).</p>
+          <img src="card2_2.png" alt="Image 1" style="display:inline-block; width:45%; border-radius:8px; margin-right:8px;">
+          <img src="card2_3.png" alt="Image 2" style="display:inline-block; width:45%; border-radius:8px;">
+
+          <p>In epidemiology, SIR (Susceptible-Infected-Recovered) models are classic examples of using differential equations to describe the spread of infectious diseases within a population.)</p>
+          <img src="card2_4.jpg" width="" height="" alt=""  style="border-radius:12px;">
+
+
+
+          <div style="background:#f3f7fb;padding:10px;border-radius:8px;margin-bottom:8px;">
+            <em>The formula of the problem is applied:</em><br>
+            \\[
+              \\frac{dV}{dt} = rV \\ln\\left(\\frac{K}{V}\\right)
+            \\]
+
+            <p>V is the volume (or size) of the tumor at time t.</p>
+            <p>r is the initial growth rate.</p>
+            <p>K is the maximum size the tumor can reach (carrying capacity).</p>
+            <p>\\[\\frac{dV}{dt}\\] is the rate of change of tumor volume over time.</p>
+          </div>
+
+
+          <div style="background:#f3f7fb;padding:10px;border-radius:8px;">
+            <em>SIR model:</em><br>
+            \\(\\dfrac{dS}{dt} = -\\beta SI\\)<br>
+            \\(\\dfrac{dI}{dt} = \\beta SI - \\gamma I\\)<br>
+            \\(\\dfrac{dR}{dt} = \\gamma I\\)<br>
+
+            <p>Where:</p>
+            <p>S is the number of susceptible individuals (who can be infected).</p>
+            <p>I is the number of infected individuals.</p>
+            <p>R is the number of recovered individuals (immune or deceased).</p>
+            <p>β is the infection rate.</p>
+            <p>γ is the recovery rate.</p>
+          </div>
+
+          <p><strong>Evaluation:</strong>These analytical models provide a powerful analytical framework for deeper understanding of disease pathogenesis and predicting disease behavior. They are important tools for developing effective prevention and treatment strategies, especially in epidemic situations. In cancer, modeling helps personalize treatment regimens and predict disease prognosis.</p>
+        </section>
+
+        <section id="pkpd" style="margin-top:12px;">
+          <h2 style="font-size:18px;color:#0b2545;">3.  Pharmacokinetics (PK) and Pharmacodynamics (PD) Research</h2>
+          <p><strong>Application Summary:</strong> Calculus (especially integral calculus) is used in PK/PD to describe drug. absorption–distribution–metabolism–excretion and drug effects, thereby optimizing individualized dosing, maximizing efficacy, and minimizing side effects.</p>
+          <img src="card2_5.avif" width="" height="" alt=""  style="border-radius:12px;">
+
+          <p><strong>Real life example:</strong> Drug concentration over time is often modeled by differential equations (e.g., intravenous injection: exponential decay; multi-compartment models describe drug distribution into various tissues).</p>
+          <img src="card2_6.webp" width="" height="" alt=""  style="border-radius:12px; width:90%;">
+
+          <p>Determining drug half-life, time to peak plasma concentration, and drug clearance rate are all based on calculus calculations.</p>
+          <img src="card2_7.png" width="" height="" alt=""  style="border-radius:12px; width:90%;">
+
+
+          <p><strong>The formula of the problem is applied:</strong>Mô hình dược động học một ngăn (first-order elimination):</p>
+          <div style="background:#f3f7fb;padding:10px;border-radius:8px;margin-bottom:8px;">
+            \\[
+              \\frac{dC}{dt} = -k_e C 
+            \\]
+          </div>
+          <p>Where:</p>
+          <p>\\(C\\) is the drug concentration in plasma at time t.</p>
+          <p>\\(k_e\\) is the elimination rate constant.</p>
+          <p>The solution to this differential equation is \\(Rightarrow C(t)=C_0 e^{-k_e t}\\), where \\(C_0\\) is the initial concentration.</p>
+
+          <p>Mô hình dược lực học Hill: </p>
+          <div style="background:#f3f7fb;padding:10px;border-radius:8px;">
+            \\[
+              E(C)=E_{max}\\frac{C^n}{C^n + EC_{50}^n}
+            \\]
+          </div>
+          <p>Where:</p>
+          <p>\\(E\\) is the therapeutic effect.</p>
+          <p>\\(E_{max}\\) is the maximum effect.</p>
+          <p>\\(C\\) is the drug concentration.</p>
+          <p>\\(EC_{50}\\) is the drug concentration required to achieve 50% of the maximum effect.</p>
+          <p>\\(n\\) is the Hill coefficient, characterizing the steepness of the response curve</p>
+
+          <p><strong>Evaluate:</strong> Calculus is the backbone of pharmacokinetics and pharmacodynamics, enabling individualized drug dosages and improved treatment efficacy. The application of analytical models helps optimize treatment regimens, especially crucial for drugs with narrow therapeutic windows or high toxicity.</p>
+
+        </section>
+
+        <section id="medical-imaging" style="margin-top:12px;">
+          <h2 style="font-size:18px;color:#0b2545;">4. Medical Image Analysis and Diagnosis</h2>
+          <p><strong>Application Summary:</strong> Calculus is the foundation of medical imaging (CT, MRI, PET-CT) for signal processing, 3D image reconstruction, quality improvement, and anomaly detection.</p>
+          <p><strong>Real life example:</strong> In computed tomography (CT), data is acquired as X-ray projections from various angles. To reconstruct cross-sectional images of the body, algorithms based on the Radon transform and Fourier transform (which are calculus tools) are used.)</p>
+
+          <img src="card2_8.jpg" width="" height="" alt=""  style="border-radius:12px; width:90%;">
+          <p>magnetic resonance imaging (MRI), signals from protons in the body are collected, and then the Fourier transform is used to convert data from the frequency domain to the spatial domain, creating detailed images of soft tissues.</p>
+          <img src="card2_9.jpg" width="" height="" alt=""  style="border-radius:12px; width:90%;">
+          <p>Integrating CT/MRI/PET-CT data into software helps accurately determine tumor volume and location, and personalize radiation therapy doses. (Source: HCMC Department of Health Portal, 14/11/2019).</p>
+          <img src="card2_10.png" width="" height="" alt=""  style="border-radius:12px; width:90%;">
+
+          <p><strong>The formula of the problem is applied:</strong></p>
+          <p>Radon Transform in CT:</p>
+          <div style="background:#f3f7fb;padding:10px;border-radius:8px;margin-bottom:8px;">
+            \\[
+              Rf(L)=\\int_{L} f(x)dx\\,
+            \\]
+          <p>Where f(x) is the function representing tissue density at point x, and L is a straight line (X-ray beam). The Radon transform calculates the integral of tissue density along each ray. To reconstruct the image f(x) from the projections Rf(L), the inverse Radon transform is used, often involving the Fourier transform.</p>
+          </div>
+
+          <p>Fourier Transform in MRI:</p>
+          <div style="background:#f3f7fb;padding:10px;border-radius:8px;">
+            \\[
+              F(\\omega)=\\int_{-\\infty}^{\\infty} f(t)e^{-i\\omega t}\\,dt
+            \\]
+            <p>Where f(t) is the signal acquired over time, and F(ω) is the representation of the signal in the frequency domain. Signals from MRI are acquired in k-space (frequency domain), and the inverse Fourier transform is used to convert this data into an image in the spatial domain.</p>
+          </div>
+          <p><strong>Evaluate:</strong> Calculus is the mathematical foundation that enables modern medical imaging devices to function. Thanks to complex analytical algorithms, doctors can visualize internal body structures non-invasively with high detail, thereby facilitating early detection and accurate diagnosis of many diseases, significantly improving the quality of healthcare.</p>
+
+      </div>
+    `;
+
+    window.economicsModalHTML = `
+        <div style="padding:8px 0 0;">
+            <h1 style="font-size:22px;margin:0 0 12px;color:#0b2545">Applications of Calculus in Economics</h1>
+
+            <nav style="margin-bottom:12px;padding:10px;background:#f1f5f9;border-radius:10px;">
+                <strong>Contents:</strong>
+                <ul style="margin:8px 0 0;padding-left:18px;">
+                    <li><a href="#marginal-quantity" style="color:#2b6cb0;text-decoration:none">1. Marginal Quantity (Marginal Cost/Revenue)</a></li>
+                    <li><a href="#elasticity" style="color:#2b6cb0;text-decoration:none">2. Elasticity of Demand/Supply</a></li>
+                </ul>
+            </nav>
+        
+            <section id="marginal-quantity" style="font-size:16px; line-height:1.6;">
+                <h2 style="font-size:20px; color:#0b2545; margin-bottom:10px;">
+                    1. Marginal Quantity (Marginal)
+                </h2>
+
+                <p>
+                    The <strong>margin</strong> refers to profit margin or marginal profit — a financial indicator
+                    that measures the percentage of profit earned for each additional unit of revenue.
+                    It indicates how efficiently a firm converts revenue into profit and is used to assess
+                    financial health, managerial capability, and growth potential.
+                </p>
+
+                <p>
+                    In economics, the concept of <em>marginal</em> is used to denote the change in one quantity
+                    caused by a change in another economic variable. Let \\( y = f(x) \\) with \\( f(x) \\)
+                    differentiable; the marginal of \\( y \\) at \\( x \\) is:
+                </p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      M_y(x) = f'(x)
+                    \\]
+                </div>
+
+                <p>
+                    <h4><strong>Example 1:</strong></h4> Let \\( x \\) be the amount of product of an enterprise, and
+                    \\( y \\) be the total production cost. Suppose \\( y \\) depends on \\( x \\) as follows:
+                </p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      y = f(x) = ax^2 + bx + c \quad (a, b, c \text{ are constants})
+                    \\]
+                </div>
+
+                <p>
+                    At that time, we have the <strong>marginal cost</strong> of the enterprise:
+                </p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      MC = f'(x) = 2ax + b
+                    \\]
+                </div>
+
+                <p>
+                    <strong>Note:</strong> When \\( y = f(x) = ax + b \\), then \\( M_y(x) = a \\).  
+                    Thus, in case the function is first order, the marginal value equals the change in the
+                    function when the variable increases by 1 unit.
+                </p>
+
+                <p>
+                    <h4><strong>Example 2:</strong></h4> The cost function is \\( C(q) = q^3 - 10q^2 + 100q + 100 \\),
+                    where \\( q \\) is the output level. Calculate the marginal cost.
+                </p>
+
+                <p>The marginal cost is:</p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      MC = f'(q) = 3q^2 - 20q + 100
+                    \\]
+                </div>
+
+                <p>
+                    Then \\( MC(10) = 110 \\), which means that the cost increases by approximately 110 units
+                    as the level of output increases from 10 to 11 units.
+                </p>
+
+                <p>
+                    <h4><strong>Example 3:</strong></h4> Suppose the total cost of a factory is calculated according to:
+                </p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      C(L, K) = wL + rK
+                    \\]
+                </div>
+
+                <ul style="margin-left:20px;">
+                    <li>\\( L \\): labor (workforce)</li>
+                    <li>\\( w \\): salary per employee</li>
+                    <li>\\( K \\): capital</li>
+                    <li>\\( r \\): interest rate of loan payable on capital</li>
+                </ul>
+
+                <p>
+                    We have a <strong>marginal cost by labor</strong>:
+                </p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      MLC = w
+                    \\]
+                </div>
+
+                <p>
+                    This represents the additional cost when we add 1 labor unit.
+                </p>
+
+                <p>
+                    We have a <strong>marginal cost by loan interest rate</strong>:
+                </p>
+
+                <div style="text-align:center; margin:12px 0; font-size:20px;">
+                    \\[
+                      MKC = r
+                    \\]
+                </div>
+
+                <p>
+                    This represents the additional cost when we add 1 unit of loan interest rate.
+                </p>
+            </section>
+
+            <section id="elasticity" style="margin:25px 0; font-size:16px; line-height:1.6;">
+                <h2 style="font-size:20px; margin-bottom:10px;">
+                    2. Elasticity
+                </h2>
+                <p>
+                    In many economic applications, the rate of change of a function often depends on the units of calculation of the independent variable x and the dependent variable y. To avoid this, economists can use the concept of elasticity. The elasticity (also called the elasticity coefficient) of the variable y with respect to the variable x is a quantity that characterizes the relative rate of change of y with respect to x, defined as follows:
+                </p>
+
+                <p>
+                    The <strong>elasticity</strong> (also called the <em>elasticity coefficient</em>) of the variable
+                    \\(y\\) with respect to the variable \\(x\\) is a quantity that characterizes the
+                    <em>relative rate of change</em> of \\(y\\) with respect to \\(x\\), defined as follows:
+                </p>
+
+                <div style="text-align:center; margin:16px 0; font-size:20px;">
+                    \\(
+                      e_{yx}(x) = \\frac{dy / y}{dx / x}
+                      = \\frac{dy}{dx} \\cdot \\frac{x}{y}
+                      = y'(x) \\cdot \\frac{x}{y}
+                    \\)
+                </div>
+                <img src=".jpg" width="" height="" alt=""  style="border-radius:12px;">
+                <p>We see that when the price moves from P1 to P2, the extra demand is much greater in H3 than in H2 because the slope of figure 2 is greater than the slope of figure 3.</p>
+                <img src=".jpg" width="" height="" alt=""  style="border-radius:12px;">
+                <strong>For example:</strong>
+                <h4 style="margin-top:0;">a. Find the elasticity of <em>y</em> with respect to <em>x</em>, if \\( y = e^x \\)</h4>
+                <p>The elasticity is:</p>
+                <p style="text-align:center;">\\( e(x) = y'(x) \\cdot \\frac{x}{y} = e^x \\cdot \\frac{x}{y} \\)</p>
+
+                <ul>
+                  <li>When \\( x = 100 \\), then \\( y = e^{100} \\)</li>
+                  <li>When \\( x = 101 \\), then \\( y = e^{101} \\)</li>
+                </ul>
+
+                <p>We have:</p>
+                <p style="text-align:center;">\\( \\frac{dy}{y(100)} = \\frac{e^{101} - e^{100}}{e^{100}} = e - 1 \\approx 1.7 = 170\\% \\)</p>
+
+                <p>On the other hand:</p>
+                <p style="text-align:center;">\\( e(100) = \\frac{e^{100} \\cdot 100}{e^{100}} = 100\\% \\neq \\frac{dy}{y(100)}\\% \\)</p>
+                
+                <h4>b. Find the elasticity of <em>y</em> in <em>x</em>, if \\( y = 3x + 5 \\)</h4>
+
+                <p>Elasticity is:</p>
+                <p style="text-align:center;">\\( e(x) = y'(x) \\cdot \\frac{x}{y} = \\frac{3x}{3x + 5} \\)</p>
+
+                <ul>
+                  <li>When \\( x = 100 \\), then \\( y = 305 \\)</li>
+                  <li>When \\( x = 101 \\), then \\( y = 308 \\)</li>
+                </ul>
+
+                <p>We have:</p>
+                <p style="text-align:center;">\\( \\frac{dy}{y(100)} = \\frac{308 - 305}{305} = \\frac{3}{305} = \\frac{300}{305}\\% \\)</p>
+
+                <p>On the other hand:</p>
+                <p style="text-align:center;">\\( e_y(100) = \\frac{3 \\cdot 100}{3 \\cdot 100 + 5} = \\frac{300}{305}\\% \\neq \\frac{dy}{y(100)}\\% \\)</p>
+
+                <p style="margin:0 0 8px;">
+                  <strong>Note:</strong> When \\( y = f(x) = a x + b \\), the elasticity of <em>x</em> is the change in <em>y</em> as a percentage when <em>x</em> increases by 1%.
+                </p>
+
+                <p style="margin:0 0 8px;">
+                  For example: suppose the total cost of the factory is calculated according to the formula:
+                </p>
+
+                <p style="text-align:center;margin:0 0 12px;font-style:italic;">
+                  \\( C(L,K) = wL + rK \\)
+                </p>
+
+                <p style="margin:0 0 8px;"><strong>In which</strong></p>
+                <ul style="margin:0 0 12px 20px;padding:0;">
+                  <li><strong>L</strong> is the workforce</li>
+                  <li><strong>w</strong> is the salary per employee</li>
+                  <li><strong>K</strong> is capital</li>
+                  <li><strong>r</strong> is the interest rate of loan payable on capital</li>
+                </ul>
+
+                <p style="margin:0 0 8px;">
+                  We have the marginal cost in <em>L</em>:
+                </p>
+
+                <p style="text-align:center;margin:0 0 12px;">
+                  \\( MLC(L,K) = w \\)
+                </p>
+
+                <p style="margin:0;">
+                  The elasticity of cost with respect to <em>L</em> is:
+                </p>
+
+                <p style="text-align:center;margin:8px 0 0;font-weight:600;">
+                  \\( e_{LC}(L,K) = MLC(L,K) \\cdot \\dfrac{L}{C(L,K)} = \\dfrac{wL}{wL + rK} \\)
+                </p>
+            </section>
+
+            <section id="surplus-and-interest" style="font-family: Arial, sans-serif; line-height:1.55; color:#0b2545; max-width:900px; margin:0 auto; padding:12px;">
+              <!-- 3. Surplus -->
+              <h3 style="margin-top:0;">3. Surplus</h3>
+
+              <p>
+                Surplus is the difference between people's perceived benefit from consuming a good and the actual cost of obtaining that benefit.
+                The integral is one of the mathematical tools used to compute these surpluses exactly.
+              </p>
+
+              <h4>Capital &amp; Production Cost</h4>
+              <p>Capital (money spent) includes two parts:</p>
+              <ul>
+                <li><strong>Fixed capital</strong>: money invested in factory machinery and equipment.</li>
+                <li><strong>Mobile (circulating) capital</strong>: investment in raw materials, supplies and labour.</li>
+              </ul>
+              <p><strong>Therefore:</strong> <em>Fixed Capital + Mobile Capital = Production Cost</em>.</p>
+
+              <h4>Labor time</h4>
+              <p>Labor time includes two parts:</p>
+              <ul>
+                <li><strong>Inevitable (necessary) working time</strong>: time spent producing the value equivalent to the worker's subsistence / to compensate for initial costs.</li>
+                <li><strong>Surplus labor time</strong>: time during which labour produces surplus value for society (profit).</li>
+              </ul>
+
+              <h4>Surplus value methods</h4>
+              <p>The surplus value can be increased by two broad methods:</p>
+              <ul>
+                <li><strong>Absolute method</strong>: lengthen the working day (e.g. from 8 to 10 hours) while keeping necessary labour time unchanged. Example below.</li>
+                <li><strong>Relative method</strong>: increase productivity (improve skill, technology) so that necessary labour time falls while total working day remains the same, thus increasing surplus time.</li>
+              </ul>
+
+              <h5>Examples</h5>
+              <p>Example 1 — 8-hour day split into 4 hours necessary + 4 hours surplus (initially):</p>
+              <ul>
+                <li>Absolute extension: increase working day from 8 → 10 hours. If necessary time remains 4 hours, surplus time becomes 6 hours.</li>
+                <li>Before: surplus ratio = (4 / 4) × 100% = 100%.</li>
+                <li>After (absolute): surplus ratio m' = (6 / 4) × 100% = 150% (increase by 50%).</li>
+                <li>Relative method example: reduce necessary time to 2 hours while total day remains 8 hours → surplus time = 6 hours, so m' = (6 / 2) × 100% = 300%.</li>
+              </ul>
+
+              <h4>Nature of capital</h4>
+              <p>Capital is commonly divided into two parts:</p>
+              <ul>
+                <li><strong>Constant (immutable) capital</strong> (<em>c</em>): value invested in machinery, plant and raw materials — value that is transferred to the product but does not create new value.</li>
+                <li><strong>Variable capital</strong> (<em>v</em>): value invested in labour power (wages). When consumed, labour creates new value greater than v.</li>
+              </ul>
+
+              <p>
+                Commodity value: \\( W = c + v + m \\), where \\( m \\) is surplus value.
+                Surplus value ratio: \\( m' = \\dfrac{m}{v} \\times 100\\% \\).
+                In labour-time terms: \\( m' = \\dfrac{\\text{surplus labour time}}{\\text{necessary labour time}} \\times 100\\% \\).
+              </p>
+
+              <p>
+                The mass (volume) of surplus value: \\( M = m' \\times V \\),
+                where \\( M \\) is surplus value volume and \\( V \\) is total variable capital used.
+              </p>
+
+              <h5>Numeric example</h5>
+              <p>
+                Suppose 200 workers work 1 day (8 hours). Necessary time = 4 hours; surplus time = 4 hours; wage = \$2/hour.
+                <br>
+                Then total variable capital for that day: \\( V = 200 \\times 4 \\times 2 = \\$1600. \\)
+              </p>
+
+              <h4>Profit margin and average profit</h4>
+              <p>
+                Profit margin (rate of profit): \\( P' = \\dfrac{m}{c+v} \\times 100\\% \\).
+                Total profit (M) equals P in this notation.
+                Average profit (across firms / industries) horizontally: \\( P_{\\text{avg}} = \\left[\\dfrac{\\sum m}{\\sum (c+v)}\\right] \\times 100\\% .\\)
+                Commodity price = \\( \\sum \\text{Immutable capital} + \\sum \\text{Variable capital} + P_{\\text{avg}}.\\)
+              </p>
+
+              <!-- 4. The problem of interest rates -->
+              <h3 style="margin-top:24px;">4. The problem of interest rates</h3>
+
+              <h4>Definition of the number \\( e \\)</h4>
+              <p>
+                \\( e = \\lim_{n \\to \\infty} \\left(1 + \\dfrac{1}{n}\\right)^n \\), with \\( e \\approx 2.7182818\\ldots \\).
+              </p>
+
+              <h4>Compound interest and continuous compounding</h4>
+              <p>Suppose an initial amount \\(V_0\\) (present value) is deposited in a bank with an annual nominal interest rate \\(r\\). The amount after \\(t\\) years with annual compounding is:</p>
+              <p style="text-align:center;">\\( V_t = V_0 (1 + r)^t \\quad\\text{(Equation 2.1)} \\)</p>
+
+              <p>If interest is compounded \\(n\\) times per year with periodic rate \\(r_n = r/n\\), then after \\(t\\) years (\\(n t\\) periods):</p>
+              <p style="text-align:center;">\\( V_t = V_0 \\left(1 + \\dfrac{r}{n}\\right)^{n t}. \\)</p>
+
+              <p>Taking the limit as \\( n \to \infty \\) (continuous compounding) yields:</p>
+              <p style="text-align:center;">\\( V_t = V_0 e^{r t} \\quad\\text{(Equation 2.2)} \\)</p>
+
+              <p>Equation (2.2) gives continuous growth / continuous compounding.</p>
+
+              <h4>Present value (discounting)</h4>
+              <p>From (2.1) the present value of a future amount \\(V_t\\) after \\(t\\) years is:</p>
+              <p style="text-align:center;">\\( V_0 = V_t (1 + r)^{-t} \\quad\\text{(Equation 2.3)} \\)</p>
+
+              <p>From (2.2) (continuous compounding) the present value is:</p>
+              <p style="text-align:center;">\\( V_0 = V_t e^{-r t} \\quad\\text{(Equation 2.4)} \\)</p>
+
+              <h5>Worked example</h5>
+              <p>
+                Mr. Bach wants to have \\(20\\) million VND on March 2, 2020. The annual interest rate is \\( r = 6.05\% = 0.0605 \\). How much does he need to deposit on March 2, 2015 (\\(t = 5\\) years earlier), assuming the rate stays unchanged?
+              </p>
+
+              <ul>
+                <li>Future amount: \\( V_5 = 20{,}000{,}000 \\) VND.</li>
+                <li>Term: \\( t = 5 \\) years.</li>
+                <li>Annual rate: \\( r = 0.0605 \\).</li>
+              </ul>
+
+              <p>Using formula (2.3):</p>
+              <p style="text-align:center;">
+                \\( V_0 = V_5 (1 + r)^{-5} = 20{,}000{,}000 \\times (1 + 0.0605)^{-5} \\approx 14{,}910{,}000 \\) VND.
+              </p>
+              <p style="margin-bottom:0;">So Mr. Bach needs to invest approximately <strong>14.91 million VND</strong> on March 2, 2015.</p>
+            </section>
+
+            <section id="finance-compound-npv-irr" style="font-family: Arial, sans-serif; line-height:1.6; color:#0b2545; max-width:900px; margin:0 auto; padding:12px;">
+              <h3 style="margin-top:0;">5. In finance</h3>
+
+              <p>
+                One of the most basic principles for investors is: <strong>money makes money</strong>. Investors care not only that money grows but also about the <em>rate</em> of that growth.
+                Example: an investor has 50 million VND. Should they invest in a project that pays 60 million after 2 years, or deposit it in a bank at 10%/year?
+                To make sound decisions we use three concepts: <strong>Compound interest</strong>, <strong>Net Present Value (NPV)</strong>, and <strong>Internal Rate of Return (IRR)</strong>.
+              </p>
+
+              <h4>5.1 Compound interest</h4>
+              <p>
+                If a present value <em>PV</em> is deposited at an annual rate <em>r%</em> and compounded annually, after <em>n</em> years the future value <em>FV</em> is:
+              </p>
+              <p style="text-align:center;">\\( FV = PV \\cdot (1 + r/100)^n \\) <span style="color:#666;">(1)</span></p>
+
+              <p>
+                If interest is compounded <em>n</em> times per year (periodic compounding) or continuously, we obtain other formulas. Two common formulations:
+              </p>
+              <ul>
+                <li><strong>Discrete compound interest:</strong> \\( FV = PV \\cdot (1 + r/100)^n \\) (with periodic compounding and <em>n</em> periods).</li>
+                <li><strong>Continuous compounding:</strong> \\( FV = PV \\cdot e^{r t} \\) (using \\(r\\) as decimal, \\(t\\) in years).</li>
+              </ul>
+
+              <p><strong>Example:</strong> Deposit \\(10{,}000\\) VND for \\(4\\) years at \\(5\\%/year\\) (compounded annually):</p>
+              <p style="text-align:center;">\\( FV = 10000 \\cdot (1 + 0.05)^4 \\approx 12{,}155.06 \\) VND</p>
+
+              <h4>5.2 Investment project evaluation</h4>
+              <p>
+                When we know the future amount <em>FV</em>, interest rate <em>r</em> and period <em>t</em>, we can compute the present value <em>PV</em>.
+              </p>
+
+              <p style="text-align:center;">
+                <strong>Discrete compounding:</strong> \\( PV = FV \\cdot (1 + r/100)^{-t} \\) <span style="color:#666;">(2)</span>
+              </p>
+              <p style="text-align:center;">
+                <strong>Continuous compounding:</strong> \\( PV = FV \\cdot e^{-r t} \\) <span style="color:#666;">(3)</span>
+              </p>
+
+              <p><strong>Example:</strong> Find PV that yields 1,000 VND after 4 years at 10%/year.</p>
+              <ol>
+                <li>Discrete semiannual compounding (r per year = 10% ⇒ semiannual r = 5%, periods = 8):  
+                  \\( PV = 1000 \\cdot (1.05)^{-8} \\approx 676.84 \\) VND.
+                </li>
+                <li>Continuous compounding: \\( PV = 1000 \\cdot e^{-0.10 \\times 4} \\approx 670.32 \\) VND.</li>
+              </ol>
+
+              <p>
+                If an investor is offered to invest 600 VND now and receive 1000 VND after 4 years, compare with saving:
+                since PV (saving) ≈ 676.84 &gt; 600, the investment is attractive. The profit (NPV) = 676.84 − 600 = 76.84 VND.
+                <strong>Net Present Value (NPV)</strong> &gt; 0 means the project is worth investing. Between projects, the one with larger NPV is preferred.
+              </p>
+
+              <p>
+                Alternatively consider the <strong>Benefit-Cost Ratio (BCR)</strong>: \\( \\text{BCR} = \\dfrac{PV(\\text{saving})}{C} = \\dfrac{676.84}{600} \\approx 1.13 \\). If BCR &gt; 1 the project is acceptable.
+              </p>
+
+              <h4>Internal Rate of Return (IRR)</h4>
+              <p>
+                The IRR is the rate \\( r_i \\) that makes the project’s present value equal to its cost:
+              </p>
+              <p style="text-align:center;">Find \\( r_i \\) such that \\( C \\cdot (1 + r_i/100)^n = FV. \\)</p>
+              <p>
+                In the example: \\( 600 \\cdot (1 + r_i/100)^4 = 1000 \\) ⇒ \\( r_i \\approx 13.62\% \\). Because IRR (13.62%) &gt; market rate (10%), the project is attractive.
+              </p>
+
+              <h4>Summary formulas</h4>
+              <p>
+                For a project with initial cost \\( C \\) and future payoff \\( FV \\) after \\(n\\) periods in a market rate \\( r \\):
+              </p>
+              <ul>
+                <li><strong>NPV:</strong> \\( \text{NPV} = FV \cdot (1 + r/100)^{-n} - C .\\) Project is acceptable if NPV &gt; 0.</li>
+                <li><strong>IRR:</strong> the root \\( r_i \\) of \\( C \\cdot (1 + r_i/100)^n = FV .\\) Project is acceptable if \\( r_i &gt; r \\).</li>
+              </ul>
+            </section>
+
+            <h4>References</h4>
+                <ol>
+                    <li><a href="https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/toan-cao-cap/chuong-8-ung-dung-cua-giai-tich-trong-kinh-doanh">Source: Applications of Calculus in Business and Economics - University document</a></li>
+                    <li><a href="https://www.studocu.vn/vn/document/truong-dai-hoc-luat-thanh-pho-ho-chi-minh/toan-kinh-te/tcc-toan-cao-cap/88214649">Source: Applications of Calculus in Engineering, Medicine, and Economics - University document</a></li>
+                    <li><a href="https://www.studocu.vn/vn/document/truong-dai-hoc-bach-khoa-dai-hoc-quoc-gia-thanh-pho-ho-chi-minh/ki-thuat-so/bai-tap-gioi-han-school/21353185">Source: Example exercises</a></li>
+                    <li><a href="https://www.studocu.vn/vn/document/truong-dai-hoc-kinh-te-thanh-pho-ho-chi-minh/toan-cao-cap/giao-trinh-toan-danh-cho-kinh-te-va-quan-tri/19894148">Source: Textbook</a></li>
+                    <li><a href="https://www.studocu.vn/10d88ffe-405a-4cb6-a88d-d785785569b2">Additional reference</a></li>
+                </ol>
+            </section>
+            
+          </div>
+    `;
+
+    
+
+
+    window.industryModalHTML = `
+      <div style="padding:8px 0 0;">
+        <h1 style="font-size:22px;margin:0 0 12px;color:#0b2545">
+          Applications of Advanced Calculus in Industry
+        </h1>
+
+        <nav style="margin-bottom:14px;padding:10px;background:#f1f5f9;border-radius:10px;">
+          <strong>Contents:</strong>
+          <ul style="margin:8px 0 0;padding-left:18px;">
+            <li><a href="#product-design" style="color:#2b6cb0;text-decoration:none">1. Product Design and Engineering</a></li>
+            <li><a href="#process-opt" style="color:#2b6cb0;text-decoration:none">2. Production Process Optimization</a></li>
+            <li><a href="#energy-env" style="color:#2b6cb0;text-decoration:none">3. Industrial Energy & Environment</a></li>
+            <li><a href="#it-automation" style="color:#2b6cb0;text-decoration:none">4. Information Technology & Automation</a></li>
+          </ul>
+        </nav>
+
+        <section id="product-design" style="margin-top:6px;">
+          <h2 style="font-size:18px;margin:6px 0 8px;">1. Product Design and Engineering</h2>
+
+          <h3><strong>Optimize shape and structure</strong></h3>
+          </p>Derivatives and Optimization: Using derivatives to find maxima or minima helps optimize the shape of mechanical parts to reduce drag, increase performance, or reduce weight while maintaining durability.</p>
+
+          <div style="text-align:center; margin:20px 0;">
+            $$
+            \\begin{cases}
+            \\text{find } X = [x_1, x_2, \\ldots, x_n]^T \\\\[6pt]
+            \\text{min } f(X) = F^T U \\\\[6pt]
+            \\text{s.t. } V \\le V^*, \\quad F = KU, \\quad x_i \\in \\{0, 1\\}, \\quad i = 1, 2, \\ldots, n
+            \\end{cases}
+            $$
+          </div>
+          <p>Where \\(x_1\\) is the pseudo-density variable for each design element.</p>
+          <p><a href="https://www.google.com/url?q=https://www.mdpi.com/2227-9717/12/1/226?utm_source%3Dchatgpt.com&sa=D&source=docs&ust=1761644164509496&usg=AOvVaw3vjjYqjSGmPcS6UjeOzZFp">Source:Research on the Application of Structural Topology Optimisation in the High‑Precision Design of a Press Machine Frame (Zeqi Tong et al., 2024) — Use topology optimization method for press frame.</a> 
+          
+          <h3 style="margin-top:12px;margin-bottom:6px;">Stress and Strain Analysis</h3>
+          <p>Partial Differential Equations (PDEs): They are used to model the distribution of stress and strain in materials under various forces (e.g., compression, tension, bending). Finite Element Analysis (FEA) software relies on these analytical principles to predict the behavior of materials and structures.</p>
+
+          <p style="text-align:center;margin:8px 0;">
+            <strong>Equilibrium equation:</strong><br>
+            \\[
+            - \\nabla \\cdot \\sigma = f \\text{ in domain } \\Omega
+            \\]
+
+          </p>
+
+          <p style="text-align:center;margin:8px 0;">
+            <strong>Strain–displacement relation:</strong><br>
+            \\[ \\varepsilon(u) = \\tfrac{1}{2}\\big(\\nabla u + (\\nabla u)^T\\big) \\]
+            Where u is the displacement vector.<a href="https://pyccel.github.io/IGA-Python/chapter2/linear-elasticity.html?utm_source=chatgpt.com"> pyccel.github.io+1</a>
+          </p>
+
+          <p><a href="https://link.springer.com/book/10.1007/978-3-642-33287-6?utm_source=chatgpt.com">Source: The book “The Finite Element Method: Theory, Implementation, and Applications” (2013) clearly presents how to use PDEs and linear algebra to solve elasticity problems.</a></p>
+        </section>
+
+        <section id="process-optimization" style="margin:20px 0;">
+          <h2 style="font-size:20px; color:#0b2545; margin-bottom:10px;">
+            2. Production Process Optimization
+          </h2>
+
+          <h3 style="font-size:17px; margin:8px 0;">Inventory Management</h3>
+
+          <p style="margin:6px 0;">
+            <strong>Optimization:</strong> Calculus is used to determine the optimal order quantity 
+            (Economic Order Quantity – EOQ) and safety stock levels in order to reduce both 
+            holding costs and ordering costs. This model usually involves finding the minimum 
+            point of a cost function.
+          </p>
+
+          <p style="margin:6px 0;">
+            Suppose a business considers only ordering costs and holding costs, with the following assumptions:
+          </p>
+
+          <ul style="margin:10px 0 10px 25px; line-height:1.6;">
+            <li>Annual demand for the product is <strong>D</strong> (units/year), constant.</li>
+            <li>Fixed cost per order is <strong>S</strong> (currency units per order).</li>
+            <li>Holding cost per unit per year is <strong>H</strong> (currency units per unit per year).</li>
+            <li>Orders are placed in exact quantity and received immediately (no delays, no stockouts).</li>
+          </ul>
+
+          <p style="margin:10px 0;">
+            The total annual cost <strong>TC(Q)</strong> depends on the order quantity <strong>Q</strong> as:
+          </p>
+
+          <div style="text-align:center; margin:12px 0; font-size:16px;">
+            \\[ TC(Q) = \\frac{D}{Q}S + \\frac{Q}{2}H \\]
+          </div>
+          <p>Where:</p>
+          <p>\\( \\frac{D}{Q} \\): number of orders per year</p>
+          <p>\\( \\frac{Q}{2} \\): average inventory level</p>
+
+          <p>To minimize total cost TC(Q) take the derivative with respect to Q and set it to zero:</p>
+          <div style="text-align:center; margin:12px 0; font-size:16px;">
+            \\[
+            \\frac{dTC}{dQ} = -\\frac{DS}{Q^2} + \\frac{H}{2} = 0
+            \\]
+          </div>
+          <div style="margin:20px 0; font-size:16px;">
+            <p><strong>Solve for \\( Q \\):</strong></p>
+
+            <div style="text-align:center; margin:12px 0;">
+              \\[
+              \\frac{H}{2} = \\frac{DS}{Q^2} \\; \\Rightarrow \\; Q^2 = \\frac{2DS}{H}
+              \\]
+            </div>
+
+            <p style="margin-top:16px;">
+              Hence, the <strong>optimal order quantity</strong> is:
+            </p>
+
+            <div style="text-align:center; margin:16px 0;">
+              \\[
+              \\boxed{ Q^* = \\sqrt{\\frac{2DS}{H}} }
+              \\]
+            </div>
+          </div>
+
+          <section id="eoq-meaning" style="margin:20px 0; font-size:16px;">
+            <h3 style="font-size:18px; color:#0b2545; margin-bottom:10px;">
+              Interpretation &amp; Real-World Meaning
+            </h3>
+
+            <ul style="margin-left:20px; line-height:1.7;">
+              <li>
+                The EOQ model balances two opposing costs:
+                <ul style="margin-top:6px; margin-left:22px; list-style-type:circle;">
+                  <li><em>Ordering too often</em> → high ordering cost.</li>
+                  <li><em>Ordering too much at once</em> → high holding cost.</li>
+                </ul>
+              </li>
+
+              <li style="margin-top:10px;">
+                \\( Q^* \\) gives the <strong>order size that minimizes total annual inventory cost.</strong>
+              </li>
+
+              <li style="margin-top:10px;">
+                Once \\( Q^* \\) is found:
+                <ul style="margin-top:6px; margin-left:22px; list-style-type:circle;">
+                  <li>Orders per year = \\( \\dfrac{D}{Q^*} \\)</li>
+                  <li>Average inventory = \\( \\dfrac{Q^*}{2} \\)</li>
+                  <li>
+                    Total annual cost = \\( \\sqrt{2DSH} \\)
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </section>
+          <p>Source: IOSR Journal of Business and Management (2015) “Derivation of the EOQ Formula”</p>
+          <p style="margin:0 0 8px;">
+            Explains EOQ derivation using calculus and optimization:
+          </p>
+          <div style="text-align:center; margin:10px 0; font-size:20px;">
+          <p> \\[ Q = \\sqrt{\\dfrac{2 C_0 D}{C_c}} \\]</p>
+          </div>
+          <a href="https://www.iosrjournals.org/iosr-jbm/papers/Vol17-issue4/Version-6/A017460112.pdf?utm_source=chatgpt.com">Impact of Inventory Management on the Financial Performance of the firm</a>
+          <a href="https://www.geeksforgeeks.org/economic-order-quantity-eoq-meaning-working-calculation-importance-and-examples?utm_source=chatgpt.com">GeeksforGeeks – “Economic Order Quantity (EOQ)” Summarizes EOQ logic and derivation.</a>
+        </section>
+
+        <section>
+          <h3>3. Industrial Energy and Environment</h3>
+
+          <h4><strong>Heating and Cooling System Design:</strong></h4>
+          <p>
+            In systems for thermal management (cooling or heating), one needs to model how
+            heat is transferred within solids and fluids. The principal modes are
+            <strong>conduction</strong>, <strong>convection</strong>, and
+            <strong>radiation</strong>. For design (e.g., of a heat exchanger, a cooling fin
+            system, or HVAC coil), the governing equations are PDEs, often coupled with
+            fluid flow equations.
+          </p>
+
+          <h5><strong>Conduction (Fourier’s law)</strong></h5>
+          <p>In a solid domain (or fluid treated as stationary conduction), the heat equation is:</p>
+          <h4><strong>Heating and Cooling System Design:</strong></h4>
+          <p>
+            In systems for thermal management (cooling or heating), one needs to model how heat is transferred
+            within solids and fluids. The principal modes are <strong>conduction</strong>, <strong>convection</strong>,
+            and <strong>radiation</strong>. For design (e.g., of a heat exchanger, a cooling fin system, or HVAC coil),
+            the governing equations are PDEs, often coupled with fluid flow equations.
+          </p>
+
+          <h5><strong>Conduction (Fourier’s law)</strong></h5>
+
+          <p>
+            In a solid domain (or fluid treated as stationary conduction), the heat equation is:
+          </p>
+
+          <div>
+            \\[
+              \\rho c_p \\frac{\\partial T}{\\partial t}
+              = \\nabla \\cdot (k \\nabla T) + q_{\\text{gen}}
+            \\]
+          </div>
+
+          <p><strong>where</strong></p>
+          <ul>
+            <li>\\(T = T(x,t)\\) is temperature,</li>
+           <li>\\(\\rho\\) = density, \\(c_p\\) = specific heat, \\(k\\) = thermal conductivity</li>
+            <li>\\(q_{\\mathrm{gen}}\\) = volumetric heat generation.</li>
+          </ul>
+
+          <p>
+            This is a time-dependent conduction equation. Under steady-state it simplifies to:
+          </p>
+
+          <p>
+            \\( \\nabla\\cdot\\bigl(k \\nabla T\\bigr) + q_{\\mathrm{gen}} = 0 \\)
+          </p>
+
+          <h5><strong>Convection + conduction coupling (in fluid-solid systems)</strong></h5>
+
+          <p>
+            On the fluid side, one uses convective heat transfer, described by e.g. the energy equation for a fluid:
+          </p>
+
+          <p>
+            \\( \\rho c_p \\left(\\frac{\\partial T}{\\partial t} + \\mathbf{u}\\cdot\\nabla T \\right)
+            = \\nabla\\cdot\\bigl(k \\nabla T\\bigr) + \\Phi_{\\mathrm{viscous}} + q_{\\mathrm{gen}} \\)
+          </p>
+
+          <p>
+            <em>where</em> \\( \\mathbf{u} \\) is the velocity field of the fluid. At the interface between fluid and solid,
+            boundary conditions such as continuity of temperature and heat flux apply.
+          </p>
+
+          <p>
+            Combined, one often uses the convection–diffusion equation in the fluid:
+          </p>
+
+          <p>
+            \\( \\mathbf{u}\\cdot\\nabla T - \\nabla\\cdot\\bigl(\\alpha \\nabla T\\bigr) = 0 \\)
+          </p>
+
+          <p>
+            where \\( \\alpha = \\frac{k}{\\rho c_p} \\).
+          </p>
+
+          <p>
+            <strong>Example:</strong> A topology-optimization study for heat exchangers used this convection–diffusion
+            equation for the fluid region. 
+            <a href="https://arxiv.org/abs/xxxx" target="_blank" rel="noopener">arXiv+1</a>
+          </p>
+
+          <h5><strong>Lumped/thermal-resistance models and heat exchanger basics</strong></h5>
+
+          <p>For design simplicity, one uses e.g. the overall heat-transfer-coefficient method:</p>
+
+          <p style="text-align:center; font-style:italic; margin-top:1rem;">
+            \\( Q = U \\, A \\, \\Delta T_{\\mathrm{lm}} \\)
+          </p>
+
+          <p><strong>where</strong></p>
+          <ul>
+            <li>\\(U\\) = overall heat transfer coefficient,</li>
+            <li>\\(A\\) = area,</li>
+            <li>\\(\\Delta T_{\\mathrm{lm}}\\) = log-mean temperature difference (for counterflow/crossflow exchanger).</li>
+          </ul>
+
+          <p>
+            From a design handbook: “Heat transfer equipment, including … heating and cooling coils … is covered in the ASHRAE Handbook — HVAC Systems and Equipment.”
+            <a href="https://handbook.ashrae.org" target="_blank" rel="noopener">handbook.ashrae.org</a>
+          </p>
+        </section>
+
+        <section id="it-automation" style="margin:30px 0; font-size:16px; line-height:1.6;">
+          <h3 style="font-size:20px; color:#0b2545; margin-bottom:10px;">
+            4. Information Technology and Automation
+          </h3>
+
+          <h4 style="font-size:17px; color:#1a365d; margin-bottom:8px;">
+            Machine Learning and AI in Industry:
+          </h4>
+
+          <p>
+            In many machine learning (ML) and deep learning (DL) systems, the objective is to minimise a 
+            <strong>loss function</strong> \\( J(\\theta) \\) with respect to model parameters \\( \\theta \\)
+            (e.g., weights in a neural network). The use of derivatives is central to finding how to update these parameters.
+          </p>
+
+          <p>For example:</p>
+
+          <div style="background-color:#f8f9fa; padding:15px; border-left:4px solid #0b2545; border-radius:6px; text-align:center; margin:15px 0;">
+            \\(
+              J(\\theta) = \\frac{1}{m} \\sum_{i=1}^{m} \\ell \\big( h_{\\theta}(x^{(i)}),\\; y^{(i)} \\big)
+            \\)
+          </div>
+
+          <p><strong>where:</strong></p>
+          <ul style="margin-left:25px; line-height:1.7;">
+            <li>\\( x^{(i)}, y^{(i)} \\): the i-th training sample and label.</li>
+            <li>\\( h_{\\theta} \\): the model (e.g., neural network).</li>
+            <li>\\( \\ell(·,·) \\): the loss (e.g., MSE, cross-entropy).</li>
+          </ul>
+
+          <p>
+            Then the derivative (gradient) with respect to \\( \theta \\) is:
+          </p>
+
+          <div style="text-align:center; margin:12px 0; font-size:20px;">
+            \\[
+              \\nabla_{\\theta} J(\\theta)
+              = 
+              \\begin{bmatrix}
+                \\dfrac{\\partial J(\\theta)}{\\partial \\theta_1},\\;
+                \\dfrac{\\partial J(\\theta)}{\\partial \\theta_2},\\;
+                \\ldots
+              \\end{bmatrix}^T
+            \\]
+          </div>
+
+          <p>
+            Using this gradient, an optimization algorithm such as
+            <strong>gradient descent</strong> updates parameters:
+          </p>
+
+          <div style="text-align:center; margin:12px 0; font-size:20px;">
+            \\[
+              \\theta := \\theta - \\eta \\nabla_{\\theta} J(\\theta)
+            \\]
+          </div>
+
+          <p style="margin-bottom:12px;">
+            where \\( \\eta \\) is the <strong>learning rate</strong>.
+          </p>
+
+          <p>
+            Source: 
+            <a href="https://pjreddie.github.io" target="_blank" style="color:#1a73e8;">
+              pjreddie.github.io
+            </a>
+          </p>
+
+          <p>
+            In DL (deep neural networks), <strong>backpropagation</strong> uses the
+            chain rule of calculus to compute how derivatives propagate through layers.
+            For example, if the network has layers with activations and weights,
+            one computes partial derivatives of the loss w.r.t. each weight.
+          </p>
+        </section>
+
+
+      </div>
+    `;
+        
+  </script>
+
+    <!-- Modal Script -->
+    <script>
+  (function () {
+    window._modalCharts = window._modalCharts || {};
+    let lastFocusedElement = null;
+
+    // -----------------------
+    // Utility
+    // -----------------------
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"]/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
+      }[s]));
+    }
+
+    function safeTypeset() {
+      if (window.MathJax) {
+        requestAnimationFrame(() => {
+          MathJax.typesetPromise().catch(() => {});
+        });
+      }
+    }
+
+    function resetModalScroll() {
+      const modal = document.querySelector('.modal');
+      if (modal) modal.scrollTop = 0;
+    }
+
+    // -----------------------
+    // Modal Initializers
+    // -----------------------
+    function initAgricultureModal() {
+      const modalContent = document.getElementById('modalContent');
+      if (!modalContent || modalContent._agriInit) {
+        safeTypeset();
+        return;
+      }
+      modalContent._agriInit = true;
+      safeTypeset();
+
+      modalContent.addEventListener('click', function (e) {
+        const btn = e.target.closest('.example-toggle');
+        if (!btn) return;
+
+        const targetId = btn.getAttribute('data-target');
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        const opened = target.classList.toggle('open');
+        btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        btn.textContent = opened ? 'Hide practical example' : 'Show practical example';
+        target.setAttribute('aria-hidden', opened ? 'false' : 'true');
+
+        if (opened) {
+          safeTypeset();
+          if (typeof Chart !== 'function') return;
+
+          const chartEls = modalContent.querySelectorAll('canvas[id^="modal_chart"]');
+          chartEls.forEach((c, i) => {
+            if (!c || c._chartInstance) return;
+            const ctx = c.getContext('2d');
+            if (!ctx) return;
+
+            try {
+              c._chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                  labels: ['5/7', '5/17', '5/27', '6/6', '6/16', '6/26', '7/6', '7/16', '7/26', '8/5', '8/15', '8/25'],
+                  datasets: [
+                    { label: 'L1', data: [0,100,200,300,400,450,500,550,600,700,800,850], borderColor: 'rgba(60,120,180,0.8)', fill: false, pointRadius: 0 },
+                    { label: 'L5', data: [0,120,230,340,430,480,540,600,660,740,820,880], borderColor: 'rgba(30,80,120,0.9)', fill: false, pointRadius: 0 },
+                    { label: 'Ta', data: [0,130,260,390,520,600,700,800,880,940,980,1000], borderColor: 'black', borderWidth: 2, fill: false, pointRadius: 0 }
+                  ]
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    title: {
+                      display: true,
+                      text: 'Cold water ' + (i + 1),
+                      font: { size: 14 }
+                    }
+                  },
+                  scales: {
+                    y: {
+                      min: 0,
+                      max: 1000,
+                      title: {
+                        display: true,
+                        text: 'Cumulative Thermal Time (°Cd)'
+                      }
+                    }
+                  },
+                  elements: { line: { tension: 0.15 } }
+                }
+              });
+            } catch (err) {
+              console.error('Chart.js error for', c.id, err);
+            }
+          });
+        } else {
+          modalContent.querySelectorAll('canvas[id^="modal_chart"]').forEach(c => {
+            if (c._chartInstance) {
+              try { c._chartInstance.destroy(); } catch (e) {}
+              c._chartInstance = null;
+            }
+          });
+        }
+      }, { passive: true });
+
+    // Toggle read more / read less
+          const btn = document.getElementById("toggleTableBtn");
+          const table = document.getElementById("summaryTable");
+
+          btn.addEventListener("click", () => {
+            if (table.style.display === "none") {
+              table.style.display = "block";
+              btn.textContent = "▼ Read less";
+            } else {
+              table.style.display = "none";
+              btn.textContent = "▶ Explanation of the symbols";
+            }
+          });  
+    }
+
+
+    
+
+    function initHealthcareModal() {
+      safeTypeset();
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".example-toggle_2").forEach(button => {
+          button.addEventListener("click", () => {
+            const targetId = button.getAttribute("data-target");
+            const target = document.getElementById(targetId);
+            if (!target) return;
+
+            const expanded = button.getAttribute("aria-expanded") === "true";
+            button.setAttribute("aria-expanded", !expanded);
+            button.textContent = expanded ? "Show practical example" : "Hide practical example";
+            target.setAttribute("aria-hidden", expanded);
+          });
+        });
+      });
+      resetModalScroll();
+    }
+
+    function initEconomicsModal() {
+      safeTypeset();
+      resetModalScroll();
+      if (typeof window.initEconomicsCharts === 'function') {
+        requestAnimationFrame(() => { window.initEconomicsCharts(); });
+      }
+    }
+
+    function initIndustryModal() {
+      safeTypeset();
+      resetModalScroll();
+    }
+
+    // -----------------------
+    // Open / Close modal
+    
+    function openModal(card) {
+      if (!card) return;
+      lastFocusedElement = document.activeElement;
+
+      const id = card.dataset.id;
+      const title = card.dataset.title || 'Detail';
+      const mc = document.getElementById('modalContent');
+      const titleEl = document.getElementById('modalTitle');
+      if (titleEl) titleEl.textContent = title;
+      if (!mc) return;
+
+      if (id === 'agriculture') {
+        mc.innerHTML = window.agricultureModalHTML || '';
+        setTimeout(initAgricultureModal, 60);
+      } else if (id === 'healthcare') {
+        mc.innerHTML = window.healthcareModalHTML || '';
+        setTimeout(initHealthcareModal, 60);
+      } else if (id === 'economics') {
+        mc.innerHTML = window.economicsModalHTML || '';
+        setTimeout(initEconomicsModal, 60);
+      } else if (id === 'industry') {
+        mc.innerHTML = window.industryModalHTML || '';
+        setTimeout(initIndustryModal, 60);
+      } else {
+        mc.innerHTML = '<p>' + escapeHtml(card.dataset.content || '') + '</p>';
+      }
+
+
+      const mb = document.getElementById('modalBackdrop');
+      if (mb) {
+        mb.classList.add('show');
+        mb.setAttribute('aria-hidden', 'false');
+      }
+
+      document.body.style.overflow = 'hidden';
+      resetModalScroll();
+      safeTypeset();
+
+      const modal = document.querySelector('.modal');
+      if (modal) modal.focus();
+    }
+
+    function closeModal() {
+      document.querySelectorAll('canvas[id^="modal_chart"]').forEach(c => {
+        if (c._chartInstance) {
+          try { c._chartInstance.destroy(); } catch (e) {}
+          c._chartInstance = null;
+        }
+      });
+
+      if (typeof window.destroyEconomicsCharts === 'function') {
+        try { window.destroyEconomicsCharts(); } catch (e) {}
+      }
+
+      const mb = document.getElementById('modalBackdrop');
+      if (mb) {
+        mb.classList.remove('show');
+        mb.setAttribute('aria-hidden', 'true');
+      }
+
+      document.body.style.overflow = '';
+      const mc = document.getElementById('modalContent');
+      if (mc) mc.innerHTML = '';
+
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+
+    // -----------------------
+    // Event Listeners
+    // -----------------------
+    document.addEventListener('click', function (e) {
+      const readBtn = e.target.closest('.read-btn');
+      if (readBtn) {
+        e.preventDefault();
+        const card = readBtn.closest('.card[data-id]');
+        if (card) openModal(card);
+        return;
+      }
+
+      const card = e.target.closest('.card[data-id]');
+      if (card && !e.target.closest('.read-btn')) {
+        e.preventDefault();
+        openModal(card);
+      }
+
+      if (e.target.closest('.modal-close')) {
+        e.preventDefault();
+        closeModal();
+      }
+
+      if (e.target && e.target.id === 'modalBackToTop') {
+        e.preventDefault();
+        resetModalScroll();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    const mbEl = document.getElementById('modalBackdrop');
+    if (mbEl) {
+      mbEl.addEventListener('click', function (e) {
+        if (e.target === this) closeModal();
+      });
+    }
+  })();
+
+</script>
+</script>
+
+</body>
+</html>
